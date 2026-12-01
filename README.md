@@ -31,7 +31,7 @@
 
 ---
 
-## 📈 [Benchmarks (December 2026)](benchmark.md)
+## 📈 [Benchmarks (November 2026)](benchmark.md)
 
 **84.1% on BEAM-1M** · **93.6% on LongMemEval-S** · **99.4% recall@10** · **96.0% on LoCoMo** · **97% fewer tokens than the full history**
 
@@ -54,7 +54,7 @@ context, and needs 6× fewer tokens per correct answer than Supermemory on Super
 Counting answers longer than mem0's 4,096-token budget as failed, BEAM is 81.1% and 76.5%. The LongMemEval score is
 replayed from recorded answers, and the same two-read routing ships as an opt-in `/ask` setting. LoCoMo's depth 50 was
 chosen on its own questions. Full method and every caveat:
-[PiyAPI benchmark results (PDF)](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research)
+[PiyAPI benchmark results (PDF)](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [every answer and verdict on GitHub](https://github.com/Negentro-ai/piyapi-benchmarks)
 
 <p align="center">
   <a href="benchmark.md"><img src="https://img.shields.io/badge/Full%20Benchmark%20Results-View%20Details-6366f1?style=for-the-badge&logo=databricks&logoColor=white" alt="Full benchmark results"/></a>
