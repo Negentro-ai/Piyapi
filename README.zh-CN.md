@@ -25,7 +25,7 @@
   <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=for-the-badge&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=for-the-badge" alt="License"/></a>
   <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Status"/></a>
-  <a href="#分类-mcp-工具目录"><img src="https://img.shields.io/badge/MCP_Tools-40%2B-f97316?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
+  <a href="#分类-mcp-工具目录"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
   <a href="#-测试与验证"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=for-the-badge&logo=jest&logoColor=white" alt="Tests"/></a>
 </p>
 
@@ -77,7 +77,7 @@
 | 📄 **多模态处理** | PDF、图像 (OCR)、视频 (转录)、代码 (AST 感知分块)。上传即可使用。 |
 | 🔐 **隐私与合规** | PHI/PII 敏感信息脱敏、Token 化、SAML 2.0 & OIDC 单点登录、法定保留、数据驻留及地理围栏。 |
 | 🌿 **推测性记忆分支** | 创建记忆分支、对比差异并合并 —— 就像为你的 AI 知识库使用的 Git。 |
-| 🧩 **40+ MCP 工具** | 全面集成模型上下文协议，支持 Cursor、Windsurf、Claude Desktop 和 VS Code。 |
+| 🧩 **63 个 MCP 工具** | 为 Claude Code、Cursor、Codex、Claude Desktop、VS Code、Windsurf、Zed 等 MCP 客户端提供记忆；6 个工具的 core 配置让提示更精简。 |
 | 🔑 **自带密钥 (BYOK)** | 支持 OpenAI、Anthropic、Google 等多个模型供应商的自动故障转移和智能路由。 |
 
 ---
@@ -112,7 +112,7 @@ curl -fsSL https://piyapi.cloud/install | bash
 
 ## 给你的 AI 赋予记忆 — MCP 配置
 
-PiyAPI 自带完整的模型上下文协议 (MCP) 服务器，提供 40+ 个工具、3 个资源和 3 个提示词。
+PiyAPI 自带完整的模型上下文协议 (MCP) 服务器，提供 63 个工具（core 配置为 6 个）、7 个提示词、7 个资源和 3 个资源模板。
 
 将其添加到您的 `claude_desktop_config.json` 或 `mcp_config.json`:
 
@@ -383,7 +383,7 @@ const client = new PiyAPIClient({
 | **TypeScript / Node.js** | `@piyapi/sdk` |
 | **Python** | `piyapi-memory` |
 | **LangChain** | `packages/langchain-adapter` |
-| **MCP 服务器** | 40+个工具，3个资源，3个提示词 |
+| **MCP 服务器** | 63 个工具，7 个提示词，7 个资源和 3 个资源模板 |
 
 框架集成：**Vercel AI SDK** · **LangChain** · **LangGraph** · **OpenAI Agents SDK** · **Mastra**
 
@@ -411,7 +411,7 @@ const client = new PiyAPIClient({
 | **测试套件** | **9,258** 个测试用例，覆盖 **673** 个测试文件 (100% Jest) |
 | **基于属性的测试** | **1,329** 个 `fc.property()` 数学正确性断言 |
 | **对外 API 端点** | **16** 个对外端点 (内部共 516 个) |
-| **MCP 工具** | **40 个核心工具 / 52 个注册项** (`@piyapi/mcp-server` v2.0.0) |
+| **MCP 工具** | **63 个工具**（core 配置为 6 个）（`@piyapi/mcp-server` 2.3.2） |
 | **数据库迁移** | **298** 个 SQL 迁移文件，包含 **90** 个 RLS 安全策略 |
 | **CDC 数据连接器** | **12** 个内置提供商 |
 | **认知子系统** | **51** 个专用服务模块 |
