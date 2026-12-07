@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <b>专为 AI 代理打造的认知内存 API。通过单一 API 实现持久化记忆、知识图谱、双时态时间旅行与混合检索。</b>
+  <b>面向 AI 代理的记忆层：跨会话记住每位用户，只把每个回答所需的内容发送给模型。</b>
 </p>
 
 <p align="center">
-  <a href="https://piyapi.cloud/docs">文档</a> ·
-  <a href="https://piyapi.cloud/docs/quickstart">快速开始</a> ·
+  <a href="https://docs.negentro.tech">文档</a> ·
+  <a href="https://docs.negentro.tech/quickstart">快速开始</a> ·
   <a href="https://piyapi.cloud/">控制台</a>
 </p>
 
@@ -63,9 +63,11 @@
 
 ## PiyAPI 是什么？
 
-**PiyAPI** 是首个专为 AI 代理设计的**神经符号化、可自我纠错且具备主权的认知内存操作系统**，由 [Negentro](https://www.negentro.tech/) 构建。我们通过集成了**主动推理**、**贝叶斯真相引擎**、**双时态知识图谱 (`PiyGraph`)**、**双系统认知**、**离线睡眠巩固**、**6 种策略的 PRM 评分**以及**兼容 20+ 司法管辖区 PHI 合规**的认知引擎，取代了碎片化的向量技术栈。
+**PiyAPI** 是面向 AI 代理的记忆层，由 [Negentro](https://www.negentro.tech) 打造。你的应用保存每位用户的对话、文档和事实；当用户提问时，PiyAPI 只返回回答所需的几千个 token（附带日期，以及所用记忆的回执），而不是整段历史。可通过 REST API、TypeScript 与 Python SDK，或在 Claude Code、Cursor 等 MCP 客户端中通过 MCP 服务器使用。
 
-你的 AI 在两次对话之间会遗忘一切。PiyAPI 解决了这个问题 —— 这是一个拥有 426,524+ 行代码的认知引擎，远超简单的 RAG。
+按各竞品自己的评测协议测量：PiyAPI 在 BEAM-1M 上通过 **84.1%**（mem0 70.1%），在 BEAM-10M 上通过 **80.5%**（mem0 50.5%）；在 LongMemEval-S 上以每次读取 4.1k token 答对 **500 题中的 468 题**（Mastra 用约 30k token 同样答对 468 题）；recall@10 达 **99.4%**；发送的 token 比完整历史少 **97%**。[所有答案均已公开](https://github.com/Negentro-ai/piyapi-benchmarks) · [PiyAPI 与 mem0、Mastra、Supermemory 的对比](https://www.negentro.tech/compare)。
+
+<sub>PiyAPI 是 Negentro（negentro.tech）的产品，与 PiAPI（piapi.ai）无关；Negentro 也不是 negentro.com。</sub>
 
 | | |
 |---|---|
@@ -275,7 +277,7 @@ docs = retriever.get_relevant_documents("user database preferences")
 | `POST /api/v1/documents` | 文档处理与上传 |
 | `POST /api/v1/feedback` | 自适应学习反馈 |
 
-完整 API 参考 → [piyapi.cloud/docs](https://piyapi.cloud/docs) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
+完整 API 参考 → [docs.negentro.tech](https://docs.negentro.tech) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
 
 ---
 
@@ -763,7 +765,7 @@ python3 piyapi_quickstart.py
 
 - 🐛 **问题反馈：** [GitHub Issues](https://github.com/Negentro-ai/Piyapi/issues)
 - 💬 **讨论区：** [GitHub Discussions](https://github.com/Negentro-ai/Piyapi/discussions)
-- 📖 **文档：** [piyapi.cloud/docs](https://piyapi.cloud/docs)
+- 📖 **文档：** [docs.negentro.tech](https://docs.negentro.tech)
 - 🏢 **企业合作与 BAA：** `care.piyapi@outlook.com`
 - 🔒 **安全披露：** `negentroai@gmail.com`
 
