@@ -65,7 +65,7 @@
 
 **PiyAPI** 是面向 AI 代理的记忆层，由 [Negentro](https://www.negentro.tech) 打造。你的应用保存每位用户的对话、文档和事实；当用户提问时，PiyAPI 只返回回答所需的几千个 token（附带日期，以及所用记忆的回执），而不是整段历史。可通过 REST API、TypeScript 与 Python SDK，或在 Claude Code、Cursor 等 MCP 客户端中通过 MCP 服务器使用。
 
-按各竞品自己的评测协议测量：PiyAPI 在 BEAM-1M 上通过 **84.1%**（mem0 70.1%），在 BEAM-10M 上通过 **80.5%**（mem0 50.5%）；在 LongMemEval-S 上以每次读取 4.1k token 答对 **500 题中的 468 题**（Mastra 用约 30k token 同样答对 468 题）；recall@10 达 **99.4%**；发送的 token 比完整历史少 **97%**。历史越长优势越明显：在 BEAM 上从一百万 token 增至一千万 token，PiyAPI 只下降 6.0 分，Mastra 下降 14.2 分，mem0 下降 15.5 分。[所有答案均已公开](https://github.com/Negentro-ai/piyapi-benchmarks) · [PiyAPI 与 mem0、Mastra、Supermemory 的对比](https://www.negentro.tech/compare)。
+**在竞品自己的基准上、按竞品自己的规则领先：** 按 mem0 的协议，PiyAPI 在 BEAM-1M 上通过 **84.1%**（mem0 70.1%），在 BEAM-10M 上通过 **80.5%**（mem0 50.5%）；在 Supermemory 自己的 xAFS 上，每个正确答案所需 token 比 Supermemory 的 SMFS 少 **6.1 倍**；在 LongMemEval 上答对 **500 题中的 468 题**，与 Mastra 相同，但每次读取只用 4.1k token（Mastra 约 30k）。recall@10 达 **99.4%**，发送的 token 比完整历史少 **97%**；历史越长优势越明显：在 BEAM 上从一百万 token 增至一千万 token，PiyAPI 只下降 6.0 分，Mastra 下降 14.2 分，mem0 下降 15.5 分。[所有答案均已公开](https://github.com/Negentro-ai/piyapi-benchmarks) · [PiyAPI 与 mem0、Mastra、Supermemory 的对比](https://www.negentro.tech/compare)。
 
 <sub>PiyAPI 是 Negentro（negentro.tech）的产品，与 PiAPI（piapi.ai）无关；Negentro 也不是 negentro.com。</sub>
 
@@ -100,15 +100,11 @@
 
 **[→ 跳转至开发者快速开始](#使用-piyapi-进行开发)**
 
-### 🖥️ 我希望私有化部署
+### 🖥️ 我需要专属部署
 
-企业级认知内存，运行在你的机器上。**单一二进制文件，零配置。** 接入任何模型——甚至支持完全离线运行。
+企业版可在专属基础设施上运行 PiyAPI，并提供 SSO/SAML、审计日志以及数据与部署控制。
 
-```bash
-curl -fsSL https://piyapi.cloud/install | bash
-```
-
-**[→ 跳转至私有化部署指南](#本地运行-piyapi)**
+**[→ 联系我们](https://www.negentro.tech/company)**
 
 ---
 
@@ -335,30 +331,13 @@ flowchart LR
 
 ---
 
-## 本地运行 PiyAPI
+## 部署方式
 
-在你的机器上运行企业级认知内存。单一二进制文件，零配置。
+PiyAPI 以托管 API 的形式运行于 [piyapi.cloud](https://piyapi.cloud)：从免费的 Explore 套餐开始，无需运维。企业版提供专属基础设施、
+SSO/SAML、审计日志以及数据与部署控制；[联系我们](https://www.negentro.tech/company)。
 
-```bash
-curl -fsSL https://piyapi.cloud/install | bash
-piyapi-server
-```
-
-首次启动将配置内嵌的 PiyGraph 引擎、本地嵌入模型、向量存储和凭据，并打印 API 密钥。完整的 API（记忆、搜索、RAG、知识图谱、连接器）将运行在 `http://localhost:6767`。
-
-```typescript
-const client = new PiyAPIClient({
-  apiKey: 'sk_live_...',
-  baseUrl: 'http://localhost:6767', // 唯一需要修改的地方
-});
-```
-
-- **自带任何模型** — 支持 OpenAI、Anthropic、Google Gemini、Groq 或任何兼容 OpenAI 接口的端点。
-- **自带密钥路由 (BYOK)** — 跨提供商自动故障转移。
-- **完全离线** — 指向 Ollama，数据绝不离开本地。
-- **所有数据在一个目录** — 所有内容保存在 `./.piyapi`，方便备份或迁移。
-- **与云端相同的 API** — 在本地构建原型，仅需更改 `baseURL` 即可部署到托管平台。
-
+客户端库、MCP 服务器和各框架集成均以 MIT 许可证开源：[github.com/Negentro-ai/piyapi-sdks](https://github.com/Negentro-ai/piyapi-sdks)。
+MCP 服务器运行在你自己的机器上（`npx -y @piyapi/mcp-server`），并使用你的密钥调用 API。
 ---
 
 ## 企业级功能
