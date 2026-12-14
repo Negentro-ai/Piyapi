@@ -7,8 +7,7 @@
 <p>
   <a href="https://docs.negentro.tech">Docs</a> &middot;
   <a href="https://docs.negentro.tech/quickstart">Quickstart</a> &middot;
-  <a href="https://piyapi.cloud/">Dashboard</a> &middot;
-  <a href="userguide.pdf">User Guide (PDF)</a>
+  <a href="https://piyapi.cloud/">Dashboard</a>
 </p>
 
 <p>
@@ -287,7 +286,7 @@ docs = retriever.get_relevant_documents("user database preferences")
 | `POST /api/v1/feedback` | Adaptive learning feedback |
 | `GET /api/v1/verify` | Verify API key validity & scopes |
 
-Full API reference → [docs.negentro.tech](https://docs.negentro.tech) · User Guide → [userguide.pdf](userguide.pdf) · OpenAPI Spec → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
+Full API reference → [docs.negentro.tech](https://docs.negentro.tech) · OpenAPI Spec → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
 
 ---
 
