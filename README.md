@@ -23,12 +23,12 @@
 </p>
 
 <p>
-  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=flat-square&color=2563eb&logo=npm" alt="npm"/></a>
-  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=flat-square&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=flat-square" alt="License"/></a>
+  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=flat-square&color=5146B8&logo=npm&logoColor=white" alt="npm"/></a>
+  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=flat-square&color=5146B8&logo=python&logoColor=white" alt="PyPI"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-5146B8?style=flat-square" alt="License"/></a>
   <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=flat-square&logo=statuspage&logoColor=white" alt="System Status"/></a>
-  <a href="#categorized-mcp-tools"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=flat-square&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
-  <a href="#-testing--verification"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=flat-square&logo=jest&logoColor=white" alt="Tests"/></a>
+  <a href="#categorized-mcp-tools"><img src="https://img.shields.io/badge/MCP_Tools-63-5146B8?style=flat-square&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
+  <a href="#testing--verification"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=flat-square&logo=jest&logoColor=white" alt="Tests"/></a>
 </p>
 
 <p>
@@ -39,7 +39,7 @@
 
 ---
 
-## 📈 [Benchmarks (November 2026)](benchmark.md)
+## [Benchmarks (November 2026)](benchmark.md)
 
 **84.1% on [BEAM-1M](reports/BEAM.md)** · **80.5% on [BEAM-10M](reports/BEAM.md)** · **93.6% on [LongMemEval-S](reports/longmem.md)** · **99.4% recall@10** · **96.0% on LoCoMo** · **97% fewer tokens than the full history**
 
@@ -64,7 +64,7 @@ Counting answers longer than mem0's 4,096-token budget as failed, [BEAM](reports
 [LongMemEval-S Report](reports/longmem.md) · [BEAM Report](reports/BEAM.md) · [Evaluation Harness](eval_harness/README.md) · [PiyAPI benchmark results (PDF)](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [every answer and verdict on GitHub](https://github.com/Negentro-ai/piyapi-benchmarks)
 
 <p align="center">
-  <a href="benchmark.md"><img src="https://img.shields.io/badge/Full%20Benchmark%20Results-View%20Details-6366f1?style=for-the-badge&logo=databricks&logoColor=white" alt="Full benchmark results"/></a>
+  <a href="benchmark.md"><img src="https://img.shields.io/badge/Full%20Benchmark%20Results-View%20Details-5146B8?style=flat-square&logo=databricks&logoColor=white" alt="Full benchmark results"/></a>
 </p>
 
 ---
@@ -400,7 +400,7 @@ machine (`npx -y @piyapi/mcp-server`) and calls the API with your key.
 
 ---
 
-## 📚 Documentation ([docs.negentro.tech](https://docs.negentro.tech))
+## Documentation ([docs.negentro.tech](https://docs.negentro.tech))
 
 | Section | Key Guides |
 |---|---|
@@ -443,7 +443,7 @@ machine (`npx -y @piyapi/mcp-server`) and calls the API with your key.
 
 ---
 
-## 🧪 Testing & Verification
+## Testing & Verification
 
 ```bash
 npm test           # Run all 9,258 test cases under Jest
@@ -469,18 +469,18 @@ npm run test:chaos # Run chaos & resilience test suites
 
 ---
 
-## 🤝 Community & Support
+## Community & Support
 
 <p align="center">
   <a href="https://www.negentro.tech/"><img src="negentro.jpeg" width="80" alt="Negentro"/></a>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/company/negentroai/"><img src="https://img.shields.io/badge/LinkedIn-negentroai-0077B5?style=flat&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://x.com/negentroai?s=11"><img src="https://img.shields.io/badge/X-negentroai-000000?style=flat&logo=x&logoColor=white" alt="X"/></a>
-  <a href="https://www.instagram.com/negentro_ai"><img src="https://img.shields.io/badge/Instagram-negentro__ai-E4405F?style=flat&logo=instagram&logoColor=white" alt="Instagram"/></a>
-  <a href="https://www.reddit.com/u/Negentro_AI"><img src="https://img.shields.io/badge/Reddit-u%2FNegentro__AI-FF4500?style=flat&logo=reddit&logoColor=white" alt="Reddit"/></a>
-  <img src="https://img.shields.io/badge/Telegram-Coming%20Soon-26A5E4?style=flat&logo=telegram&logoColor=white" alt="Telegram (channel link coming soon)"/>
+  <a href="https://www.linkedin.com/company/negentroai/"><img src="https://img.shields.io/badge/LinkedIn-negentroai-5146B8?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+  <a href="https://x.com/negentroai?s=11"><img src="https://img.shields.io/badge/X-negentroai-1f2328?style=flat-square&logo=x&logoColor=white" alt="X"/></a>
+  <a href="https://www.instagram.com/negentro_ai"><img src="https://img.shields.io/badge/Instagram-negentro__ai-5146B8?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"/></a>
+  <a href="https://www.reddit.com/u/Negentro_AI"><img src="https://img.shields.io/badge/Reddit-u%2FNegentro__AI-5146B8?style=flat-square&logo=reddit&logoColor=white" alt="Reddit"/></a>
+  <img src="https://img.shields.io/badge/Telegram-Coming%20Soon-6e7681?style=flat-square&logo=telegram&logoColor=white" alt="Telegram (channel link coming soon)"/>
 </p>
 
 - 🐛 **Issues:** [GitHub Issues](https://github.com/Negentro-ai/Piyapi/issues)
@@ -490,7 +490,7 @@ npm run test:chaos # Run chaos & resilience test suites
 
 ---
 
-## 🛠️ Developer Setup Manual
+## Developer Setup Manual
 
 > **Every code snippet in this guide has been tested against the live API on Sept 3, 2026.**
 > Nothing is assumed. Everything works.
@@ -905,6 +905,21 @@ python3 piyapi_quickstart.py
 </a>
 
 [View the project on GitHub](https://github.com/Negentro-ai/Piyapi)
+
+---
+
+## Citation
+
+If you reference PiyAPI or our LongMemEval-S / BEAM evaluations in your work:
+
+```bibtex
+@misc{piyapi2026,
+  title={PiyAPI: Long-Term Memory for AI Agents},
+  author={PiyAPI Research, Negentro},
+  year={2026},
+  url={https://github.com/Negentro-ai/Piyapi}
+}
+```
 
 ---
 
