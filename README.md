@@ -1,5 +1,42 @@
 <div align="center">
 
+<p>
+  <img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
+</p>
+
+<p>
+  <a href="benchmark.md">
+    <img src="badge-award.svg" width="290" height="58" alt="#1 Memory Layer Of The Day"/>
+  </a>
+</p>
+
+<p><b>The memory layer for AI agents. PiyAPI remembers every user across sessions and sends your model only what each answer needs.</b></p>
+
+<p>
+  <a href="https://docs.negentro.tech">Docs</a> &middot;
+  <a href="https://docs.negentro.tech/quickstart">Quickstart</a> &middot;
+  <a href="https://piyapi.cloud/">Dashboard</a>
+</p>
+
+<p>
+  &#x1F1FA;&#x1F1F8; <a href="README.md">English</a> &nbsp;|&nbsp; &#x1F1E8;&#x1F1F3; <a href="README.zh-CN.md">&#x7B80;&#x4F53;&#x4E2D;&#x6587;</a>
+</p>
+
+<p>
+  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=flat-square&color=2563eb&logo=npm" alt="npm"/></a>
+  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=flat-square&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=flat-square" alt="License"/></a>
+  <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=flat-square&logo=statuspage&logoColor=white" alt="System Status"/></a>
+  <a href="#categorized-mcp-tools"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=flat-square&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
+  <a href="#-testing--verification"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=flat-square&logo=jest&logoColor=white" alt="Tests"/></a>
+</p>
+
+<p>
+  <a href="benchmark.md"><strong>&#x1F4C4; Benchmarking PiyAPI's long-term memory engine &rarr;</strong></a>
+</p>
+
+</div>
+
 ---
 
 ## 📈 [Benchmarks (November 2026)](benchmark.md)
@@ -60,6 +97,34 @@ Counting answers longer than mem0's 4,096-token budget as failed, [BEAM](reports
 <table>
 <tr>
 <td width="33%" valign="top">
+
+### 🧑‍💻 I use AI tools
+
+Give Claude Code, Cursor, Codex, Windsurf, and Claude Desktop **persistent memory across every conversation**.
+
+**[→ MCP setup](#give-your-ai-memory--mcp-setup)**
+
+</td>
+<td width="33%" valign="top">
+
+### 🔧 I'm building AI products
+
+Add memory, cognitive RAG, user profiles, knowledge graphs, and 12 connectors with **a single API**.
+
+**[→ Developer quickstart](#build-with-piyapi)**
+
+</td>
+<td width="33%" valign="top">
+
+### 🖥️ Dedicated infrastructure
+
+Run PiyAPI on dedicated or self-hosted infrastructure with custom limits, SLA, and compliance controls.
+
+**[→ Talk to us](https://www.negentro.tech/company)**
+
+</td>
+</tr>
+</table>
 
 ---
 
