@@ -1,14 +1,21 @@
 <div align="center">
 
-<img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
+<p>
+  <img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
+</p>
+
+<p>
+  <a href="benchmark.md">
+    <img src="badge-award.svg" width="290" height="58" alt="#1 Memory Layer Of The Day"/>
+  </a>
+</p>
 
 <p><b>面向 AI 代理的记忆层：跨会话记住每位用户，只把每个回答所需的内容发送给模型。</b></p>
 
 <p>
   <a href="https://docs.negentro.tech">文档</a> &middot;
   <a href="https://docs.negentro.tech/quickstart">快速开始</a> &middot;
-  <a href="https://piyapi.cloud/">控制台</a> &middot;
-  <a href="userguide.pdf">用户指南 (PDF)</a>
+  <a href="https://piyapi.cloud/">控制台</a>
 </p>
 
 <p>
@@ -16,12 +23,16 @@
 </p>
 
 <p>
-  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=for-the-badge&color=2563eb&logo=npm" alt="npm"/></a>
-  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=for-the-badge&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=for-the-badge" alt="License"/></a>
-  <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Status"/></a>
-  <a href="#分类-mcp-工具目录"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
-  <a href="#-测试与验证"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=for-the-badge&logo=jest&logoColor=white" alt="Tests"/></a>
+  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=flat-square&color=2563eb&logo=npm" alt="npm"/></a>
+  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=flat-square&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=flat-square" alt="License"/></a>
+  <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=flat-square&logo=statuspage&logoColor=white" alt="System Status"/></a>
+  <a href="#分类-mcp-工具目录"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=flat-square&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
+  <a href="#-测试与验证"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=flat-square&logo=jest&logoColor=white" alt="Tests"/></a>
+</p>
+
+<p>
+  <a href="benchmark.md"><strong>&#x1F4C4; 阅读 PiyAPI 长期记忆引擎基准测试报告 &rarr;</strong></a>
 </p>
 
 </div>
@@ -49,7 +60,7 @@
 | Claude 上的 token 成本 (120) | 每题 **4.5k** token | 完整历史 168k | **少 97.3%**；在 Claude Opus 5.5 上每 1,000 题 $24.30 对 $678 | Claude 精确 token 计数；不含提示缓存的模型费用 |
 
 若将超过 mem0 4,096 token 预算的答案计为失败，[BEAM](reports/BEAM.md) 成绩为 81.1% 和 76.5%（Sonnet），以及 74.9% 和 68.0%（Haiku）。在 [LongMemEval-S](reports/longmem.md) 上，全部 500 题在开发期间均被检查过（已调优），单读 `PiyAPI-Mini` 每 1,000 题成本为 $1.87（双读路由 `PiyAPI-Route-2` 为 $5.21），且写入时不调用 LLM。完整方法与全部说明：
-[LongMemEval-S 报告](reports/longmem.md) · [BEAM 报告](reports/BEAM.md) · [LongMemEval 交互报告（HTML）](benchmarks/longmem.html) · [BEAM 交互报告（HTML）](benchmarks/beam.html) · [PiyAPI 基准测试报告（PDF）](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [GitHub 上公开的每道题、答案与评判](https://github.com/Negentro-ai/piyapi-benchmarks)
+[LongMemEval-S 报告](reports/longmem.md) · [BEAM 报告](reports/BEAM.md) · [评测脚本与说明](eval_harness/README.md) · [PiyAPI 基准测试报告（PDF）](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [GitHub 上公开的每道题、答案与评判](https://github.com/Negentro-ai/piyapi-benchmarks)
 
 <p align="center">
   <a href="benchmark.md"><img src="https://img.shields.io/badge/完整基准结果-查看详情-6366f1?style=for-the-badge&logo=databricks&logoColor=white" alt="完整基准结果"/></a>
@@ -284,7 +295,7 @@ docs = retriever.get_relevant_documents("user database preferences")
 | `POST /api/v1/feedback` | 自适应学习反馈 |
 | `GET /api/v1/verify` | 验证 API 密钥有效性及权限范围 |
 
-完整 API 参考 → [docs.negentro.tech](https://docs.negentro.tech) · 用户指南 → [userguide.pdf](userguide.pdf) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
+完整 API 参考 → [docs.negentro.tech](https://docs.negentro.tech) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
 
 ---
 
@@ -370,14 +381,26 @@ MCP 服务器运行在你自己的机器上（`npx -y @piyapi/mcp-server`），�
 
 ## SDKs 与集成生态
 
-| 平台 | 包名 |
+| 平台 | 包名 / 文档链接 |
 |---|---|
-| **TypeScript / Node.js** | `@piyapi/sdk` |
-| **Python** | `piyapi-memory` |
-| **LangChain** | `packages/langchain-adapter` |
-| **MCP 服务器** | 63 个工具，7 个提示词，7 个资源和 3 个资源模板 |
+| **TypeScript / Node.js** | [`@piyapi/sdk`](https://docs.negentro.tech/open-source/nodejs-quickstart) |
+| **Python** | [`piyapi-memory`](https://docs.negentro.tech/open-source/python-sdk) |
+| **REST API** | [HTTPS API 指南](https://docs.negentro.tech/open-source/rest-api) · [API 参考](https://docs.negentro.tech/api-reference/overview) |
+| **MCP 服务器** | [`@piyapi/mcp-server`](https://docs.negentro.tech/integrations/mcp)（63 个工具，7 个提示词，7 个资源和 3 个资源模板） |
+| **框架与语音平台** | [LangChain](https://docs.negentro.tech/integrations/langchain) · [LangGraph](https://docs.negentro.tech/integrations/langgraph) · [LlamaIndex](https://docs.negentro.tech/integrations/llamaindex) · [Vercel AI SDK](https://docs.negentro.tech/integrations/vercel-ai) · [CrewAI](https://docs.negentro.tech/integrations/crewai) · [AutoGen](https://docs.negentro.tech/integrations/autogen) · [Mastra](https://docs.negentro.tech/integrations/mastra) · [Google ADK](https://docs.negentro.tech/integrations/google-adk) · [LiveKit](https://docs.negentro.tech/integrations/livekit) · [Pipecat](https://docs.negentro.tech/integrations/pipecat) · [ElevenLabs](https://docs.negentro.tech/integrations/elevenlabs) |
+| **AI 编程代理插件** | [Claude Code](https://docs.negentro.tech/agent-plugins/claude-code) · [Cursor](https://docs.negentro.tech/agent-plugins/cursor) · [Codex](https://docs.negentro.tech/agent-plugins/codex) · [OpenCode](https://docs.negentro.tech/agent-plugins/opencode) · [Gemini CLI](https://docs.negentro.tech/agent-plugins/gemini-cli) · [Cline](https://docs.negentro.tech/agent-plugins/cline) · [Kimi Code](https://docs.negentro.tech/agent-plugins/kimi-code) · [Antigravity](https://docs.negentro.tech/agent-plugins/antigravity) · [OpenClaw](https://docs.negentro.tech/agent-plugins/openclaw) · [Hermes](https://docs.negentro.tech/agent-plugins/hermes-agent) |
 
-框架集成：**Vercel AI SDK** · **LangChain** · **LangGraph** · **OpenAI Agents SDK** · **Mastra**
+---
+
+## 📚 官方文档（[docs.negentro.tech](https://docs.negentro.tech)）
+
+| 板块 | 核心指南 |
+|---|---|
+| **快速入门** | [文档首页](https://docs.negentro.tech/) · [5 分钟快速开始](https://docs.negentro.tech/quickstart) · [定价方案](https://docs.negentro.tech/pricing) · [基准测试](https://docs.negentro.tech/benchmarks) |
+| **核心平台与架构** | [平台概览](https://docs.negentro.tech/platform/overview) · [系统架构](https://docs.negentro.tech/platform/architecture) · [记忆引擎](https://docs.negentro.tech/platform/memory) · [上下文组装](https://docs.negentro.tech/platform/context) · [混合检索](https://docs.negentro.tech/platform/retrieval) · [用户与会话](https://docs.negentro.tech/platform/users) · [数据管理](https://docs.negentro.tech/platform/data) · [分析监控](https://docs.negentro.tech/platform/analytics) |
+| **实战手册 (Cookbooks)** | [手册总览](https://docs.negentro.tech/cookbooks/overview) · [存储、召回与问答](https://docs.negentro.tech/cookbooks/start-here) · [记忆最佳实践](https://docs.negentro.tech/cookbooks/essentials) · [Agent 循环记忆](https://docs.negentro.tech/cookbooks/ai-agents) · [多智能体共享记忆](https://docs.negentro.tech/cookbooks/multi-agent) · [医疗数据脱敏](https://docs.negentro.tech/cookbooks/healthcare-adk) · [持久人设](https://docs.negentro.tech/cookbooks/persistent-persona) |
+| **REST API 参考** | [API 总览](https://docs.negentro.tech/api-reference/overview) · [添加记忆](https://docs.negentro.tech/api-reference/add-memories) · [混合检索](https://docs.negentro.tech/api-reference/search-memories) · [获取上下文](https://docs.negentro.tech/api-reference/context-retrieve) · [智能问答](https://docs.negentro.tech/api-reference/ask) · [按条件遗忘](https://docs.negentro.tech/api-reference/delete-memories) · [版本历史](https://docs.negentro.tech/api-reference/memory-history) · [Webhooks](https://docs.negentro.tech/integrations/webhooks) |
+| **发布日志与索引** | [发布说明](https://docs.negentro.tech/release-notes) · [SDK 与工具更新](https://docs.negentro.tech/release-notes/sdk-tools) · [平台更新](https://docs.negentro.tech/release-notes/platform) · [`llms.txt`](https://docs.negentro.tech/llms.txt) |
 
 ---
 

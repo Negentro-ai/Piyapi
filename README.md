@@ -1,30 +1,5 @@
 <div align="center">
 
-<img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
-
-<p><b>The memory layer for AI agents. PiyAPI remembers every user across sessions and sends your model only what each answer needs.</b></p>
-
-<p>
-  <a href="https://docs.negentro.tech">Docs</a> &middot;
-  <a href="https://docs.negentro.tech/quickstart">Quickstart</a> &middot;
-  <a href="https://piyapi.cloud/">Dashboard</a>
-</p>
-
-<p>
-  &#x1F1FA;&#x1F1F8; <a href="README.md">English</a> &nbsp;|&nbsp; &#x1F1E8;&#x1F1F3; <a href="README.zh-CN.md">&#x7B80;&#x4F53;&#x4E2D;&#x6587;</a>
-</p>
-
-<p>
-  <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=for-the-badge&color=2563eb&logo=npm" alt="npm"/></a>
-  <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=for-the-badge&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=for-the-badge" alt="License"/></a>
-  <a href="https://api.piyapi.cloud/health"><img src="https://img.shields.io/badge/Status-Operational-10b981?style=for-the-badge&logo=statuspage&logoColor=white" alt="System Status"/></a>
-  <a href="#categorized-mcp-tools"><img src="https://img.shields.io/badge/MCP_Tools-63-f97316?style=for-the-badge&logo=anthropic&logoColor=white" alt="MCP Tools"/></a>
-  <a href="#-testing--verification"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=for-the-badge&logo=jest&logoColor=white" alt="Tests"/></a>
-</p>
-
-</div>
-
 ---
 
 ## 📈 [Benchmarks (November 2026)](benchmark.md)
@@ -35,21 +10,21 @@ Five long-term memory benchmarks, run without answer hints and under each compet
 mem0 by 14.0 points on [BEAM-1M](reports/BEAM.md) and by 30.0 points at ten million tokens ([BEAM-10M](reports/BEAM.md); verified at +14.5 and +31.0 points under a single deterministic judge on 230 value questions), matches Mastra's [LongMemEval](reports/longmem.md) score with a seventh of the
 context (**91.4% / 457 of 500** on a single `gpt-5-mini` read at 3.8k tokens; **93.6% / 468 of 500** with two-read routing at 4.1k tokens), and needs 6.1× fewer tokens per correct answer than Supermemory on Supermemory's own benchmark.
 
-| Benchmark (questions) | PiyAPI | Compared with | Margin | Basis |
-|---|---|---|---|---|
-| [BEAM-1M](reports/BEAM.md) (700) | **84.1%** passed (589/700; 5.4k median tok) | mem0 70.1% (491/700; 200 memories) | **+14.0 points**; ahead in 29 of 35 conversations (McNemar *p* < 10⁻¹³) | mem0's answer prompt, judge prompt and pass rule; PiyAPI read by Claude Sonnet 5.5, mem0 by gpt-5 |
-| [BEAM-10M](reports/BEAM.md) (200) | **80.5%** passed (161/200; 7.5k median tok) | mem0 50.5% (101/200; 200 memories) | **+30.0 points**; ahead in all 10 conversations | as above; from 1M to 10M tokens PiyAPI drops **3.6 points** (0.749→0.689 rubric), mem0 **19.6 points** (0.641→0.486) |
-| [BEAM](reports/BEAM.md), deterministic judge (230) | **84.3%** (1M) · **82.8%** (10M) | mem0 69.8% (1M) · 51.7% (10M) | **+14.5 points** (1M) · **+31.0 points** (10M) | one model-free deterministic judge (`value_judge.ts`) for both systems |
-| [BEAM-1M](reports/BEAM.md), memory against memory (500) | **397** passed | past.dev 359 | **+38 questions**; rubric +5.7 (95% CI 3.1 to 8.1) | one reader (Claude Haiku 5.5), one prompt and one judge for both; past.dev's published retrieval |
-| [LongMemEval-S](reports/longmem.md) (500) | **93.6%** (468/500, 4.1k tok/read) · **91.4%** single-read (457/500, 3.8k tok) | Mastra 93.6% (468/500, ~30k tokens) | **same score, 7× less context** | official `gpt-4o` judge; `gpt-5-mini` reads, `gpt-5` on the 64 questions where two reads differ; 70 ms median / 190 ms p99 assembly |
-| [LongMemEval-S](reports/longmem.md) retrieval (470) | **99.4%** recall@10, **98.5%** recall@5, **94.9%** every-turn @3.5k tok | naive vector RAG 98.1%, 96.8%, 43.6% @3.5k tok | **+13.2 points** on the exact evidence turn in top 5 (94.7% vs 81.5%) | LongMemEval's own retrieval metric; same memories and embedder; 72/72 newest knowledge updates retrieved |
-| LoCoMo, correctly keyed (1,441) | **96.0%** at retrieval depth 50 | mem0 93.3% | **+2.6 points**; 68 questions only PiyAPI answers, 30 only mem0 | mem0's judge prompt; judge models differ |
-| ConvoMem (2,843) | **95.6%**; 99.4% of facts recalled | no vendor result published | | Supermemory's MemoryBench protocol |
-| xAFS (102) | **59k** tokens per correct answer | Supermemory SMFS 359k | **6.1× fewer tokens** | Supermemory's benchmark and its headline metric |
-| Token cost on Claude (120) | **4.5k** tokens per question | full history 168k | **97.3% fewer**; $24.30 against $678 per 1,000 questions on Claude Opus 5.5 | exact Claude token counts; model bill without prompt caching |
+| Benchmark (questions)                                  | PiyAPI                                                                                      | Compared with                                  | Margin                                                                             | Basis                                                                                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [BEAM-1M](reports/BEAM.md) (700)                        | **84.1%** passed (589/700; 5.4k median tok)                                           | mem0 70.1% (491/700; 200 memories)             | **+14.0 points**; ahead in 29 of 35 conversations (McNemar *p* < 10⁻¹³) | mem0's answer prompt, judge prompt and pass rule; PiyAPI read by Claude Sonnet 5.5, mem0 by gpt-5                                         |
+| [BEAM-10M](reports/BEAM.md) (200)                       | **80.5%** passed (161/200; 7.5k median tok)                                           | mem0 50.5% (101/200; 200 memories)             | **+30.0 points**; ahead in all 10 conversations                              | as above; from 1M to 10M tokens PiyAPI drops **3.6 points** (0.749→0.689 rubric), mem0 **19.6 points** (0.641→0.486)        |
+| [BEAM](reports/BEAM.md), deterministic judge (230)      | **84.3%** (1M) · **82.8%** (10M)                                               | mem0 69.8% (1M) · 51.7% (10M)                 | **+14.5 points** (1M) · **+31.0 points** (10M)                        | one model-free deterministic judge (`value_judge.ts`) for both systems                                                                  |
+| [BEAM-1M](reports/BEAM.md), memory against memory (500) | **397** passed                                                                        | past.dev 359                                   | **+38 questions**; rubric +5.7 (95% CI 3.1 to 8.1)                           | one reader (Claude Haiku 5.5), one prompt and one judge for both; past.dev's published retrieval                                          |
+| [LongMemEval-S](reports/longmem.md) (500)               | **93.6%** (468/500, 4.1k tok/read) · **91.4%** single-read (457/500, 3.8k tok) | Mastra 93.6% (468/500, ~30k tokens)            | **same score, 7× less context**                                             | official `gpt-4o` judge; `gpt-5-mini` reads, `gpt-5` on the 64 questions where two reads differ; 70 ms median / 190 ms p99 assembly |
+| [LongMemEval-S](reports/longmem.md) retrieval (470)     | **99.4%** recall@10, **98.5%** recall@5, **94.9%** every-turn @3.5k tok   | naive vector RAG 98.1%, 96.8%, 43.6% @3.5k tok | **+13.2 points** on the exact evidence turn in top 5 (94.7% vs 81.5%)        | LongMemEval's own retrieval metric; same memories and embedder; 72/72 newest knowledge updates retrieved                                  |
+| LoCoMo, correctly keyed (1,441)                        | **96.0%** at retrieval depth 50                                                       | mem0 93.3%                                     | **+2.6 points**; 68 questions only PiyAPI answers, 30 only mem0              | mem0's judge prompt; judge models differ                                                                                                  |
+| ConvoMem (2,843)                                       | **95.6%**; 99.4% of facts recalled                                                    | no vendor result published                     |                                                                                    | Supermemory's MemoryBench protocol                                                                                                        |
+| xAFS (102)                                             | **59k** tokens per correct answer                                                     | Supermemory SMFS 359k                          | **6.1× fewer tokens**                                                       | Supermemory's benchmark and its headline metric                                                                                           |
+| Token cost on Claude (120)                             | **4.5k** tokens per question                                                          | full history 168k                              | **97.3% fewer**; $24.30 against $678 per 1,000 questions on Claude Opus 5.5  | exact Claude token counts; model bill without prompt caching                                                                              |
 
 Counting answers longer than mem0's 4,096-token budget as failed, [BEAM](reports/BEAM.md) is 81.1% and 76.5% (Sonnet) and 74.9% and 68.0% (Haiku). On [LongMemEval-S](reports/longmem.md), all 500 questions were examined during development (tuned) and one-read `PiyAPI-Mini` costs $1.87 per 1,000 questions ($5.21 for two-read `PiyAPI-Route-2`) with zero LLM calls at ingestion. Full method and every caveat:
-[LongMemEval-S Report](reports/longmem.md) · [BEAM Report](reports/BEAM.md) · [LongMemEval Interactive (HTML)](benchmarks/longmem.html) · [BEAM Interactive (HTML)](benchmarks/beam.html) · [PiyAPI benchmark results (PDF)](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [every answer and verdict on GitHub](https://github.com/Negentro-ai/piyapi-benchmarks)
+[LongMemEval-S Report](reports/longmem.md) · [BEAM Report](reports/BEAM.md) · [Evaluation Harness](eval_harness/README.md) · [PiyAPI benchmark results (PDF)](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [every answer and verdict on GitHub](https://github.com/Negentro-ai/piyapi-benchmarks)
 
 <p align="center">
   <a href="benchmark.md"><img src="https://img.shields.io/badge/Full%20Benchmark%20Results-View%20Details-6366f1?style=for-the-badge&logo=databricks&logoColor=white" alt="Full benchmark results"/></a>
@@ -65,18 +40,18 @@ Counting answers longer than mem0's 4,096-token budget as failed, [BEAM](reports
 
 <sub>PiyAPI is a product of Negentro (negentro.tech). It is not PiAPI (piapi.ai), and Negentro is not negentro.com.</sub>
 
-| | |
-|---|---|
-| 🧠 **Memory Engine** | 8-operator unified surface — store, retrieve, update, delete, merge, summarize, pin, verify. Handles temporal changes, contradictions, and automatic forgetting. |
-| 🔍 **Hybrid Search** | Dense vector similarity + BM25 keyword search in a single query. Tunable alpha blending. |
-| 🤖 **Cognitive RAG** | Context-aware Q&A with auto-citations. Not just retrieval — reasoning over your memory graph. |
-| 🕰️ **Bitemporal Time Travel** | PiyGraph knowledge graph with `valid_at` vs `system_at` reasoning. Query your data as it was at any point in time. |
-| 🔌 **12 Data Connectors** | Google Drive · Notion · GitHub · Slack · Jira/Confluence · Gmail/Calendar · Web Clipper · ChatGPT (`openai`) · Claude · Gemini · Obsidian · OpenClaw — auto-sync with real-time CDC webhooks. |
-| 📄 **Multi-modal Processing** | PDFs, images (OCR), videos (transcription), code (AST-aware chunking). Upload and it works. |
-| 🔐 **Privacy & Compliance** | PHI/PII redaction (`/api/v1/tokenize`), audit logs, legal hold, data residency, geo-fencing. |
-| 🌿 **Speculative Branching** | Create memory branches, diff them, and merge — like Git for your AI's knowledge. |
-| 🧩 **63 MCP Tools** | Memory in Claude Code, Cursor, Codex, Claude Desktop, VS Code, Windsurf, Zed and other MCP clients; a 6-tool core profile keeps prompts small. |
-| 🔑 **BYOK (8 Providers)** | Bring Your Own Key — multi-provider routing with automatic failover across OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq, Cohere, and Perplexity. |
+|                                       |                                                                                                                                                                                                             |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧠 **Memory Engine**            | 8-operator unified surface — store, retrieve, update, delete, merge, summarize, pin, verify. Handles temporal changes, contradictions, and automatic forgetting.                                           |
+| 🔍 **Hybrid Search**            | Dense vector similarity + BM25 keyword search in a single query. Tunable alpha blending.                                                                                                                    |
+| 🤖 **Cognitive RAG**            | Context-aware Q&A with auto-citations. Not just retrieval — reasoning over your memory graph.                                                                                                              |
+| 🕰️ **Bitemporal Time Travel** | PiyGraph knowledge graph with `valid_at` vs `system_at` reasoning. Query your data as it was at any point in time.                                                                                      |
+| 🔌 **12 Data Connectors**       | Google Drive · Notion · GitHub · Slack · Jira/Confluence · Gmail/Calendar · Web Clipper · ChatGPT (`openai`) · Claude · Gemini · Obsidian · OpenClaw — auto-sync with real-time CDC webhooks. |
+| 📄 **Multi-modal Processing**   | PDFs, images (OCR), videos (transcription), code (AST-aware chunking). Upload and it works.                                                                                                                 |
+| 🔐 **Privacy & Compliance**     | PHI/PII redaction (`/api/v1/tokenize`), audit logs, legal hold, data residency, geo-fencing.                                                                                                              |
+| 🌿 **Speculative Branching**    | Create memory branches, diff them, and merge — like Git for your AI's knowledge.                                                                                                                           |
+| 🧩 **63 MCP Tools**             | Memory in Claude Code, Cursor, Codex, Claude Desktop, VS Code, Windsurf, Zed and other MCP clients; a 6-tool core profile keeps prompts small.                                                              |
+| 🔑 **BYOK (8 Providers)**       | Bring Your Own Key — multi-provider routing with automatic failover across OpenAI, Anthropic, Google Gemini, DeepSeek, Mistral, Groq, Cohere, and Perplexity.                                              |
 
 ---
 
@@ -85,34 +60,6 @@ Counting answers longer than mem0's 4,096-token budget as failed, [BEAM](reports
 <table>
 <tr>
 <td width="33%" valign="top">
-
-### 🧑‍💻 I use AI tools
-
-Give Claude Code, Cursor, Codex, Windsurf, and Claude Desktop **persistent memory across every conversation**.
-
-**[→ MCP setup](#give-your-ai-memory--mcp-setup)**
-
-</td>
-<td width="33%" valign="top">
-
-### 🔧 I'm building AI products
-
-Add memory, cognitive RAG, user profiles, knowledge graphs, and 12 connectors with **a single API**.
-
-**[→ Developer quickstart](#build-with-piyapi)**
-
-</td>
-<td width="33%" valign="top">
-
-### 🖥️ Dedicated infrastructure
-
-Run PiyAPI on dedicated or self-hosted infrastructure with custom limits, SLA, and compliance controls.
-
-**[→ Talk to us](https://www.negentro.tech/company)**
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -153,13 +100,13 @@ Or use the remote MCP server directly:
 
 ### What your AI gets
 
-| Tool | What it does |
-|---|---|
-| `memory` | Store, update, merge, or forget information. 8 operators in one unified surface. |
-| `recall` | Hybrid search across memories — vector similarity + keyword matching with tunable alpha. |
-| `context` | Injects your full profile, preferences, and recent activity into the conversation. |
-| `ask` | Cognitive RAG — answers questions with auto-generated citations from your memory graph. |
-| `graph` | Traverse the PiyGraph knowledge graph with bitemporal time-travel queries. |
+| Tool        | What it does                                                                              |
+| ----------- | ----------------------------------------------------------------------------------------- |
+| `memory`  | Store, update, merge, or forget information. 8 operators in one unified surface.          |
+| `recall`  | Hybrid search across memories — vector similarity + keyword matching with tunable alpha. |
+| `context` | Injects your full profile, preferences, and recent activity into the conversation.        |
+| `ask`     | Cognitive RAG — answers questions with auto-generated citations from your memory graph.  |
+| `graph`   | Traverse the PiyGraph knowledge graph with bitemporal time-travel queries.                |
 
 ---
 
@@ -219,6 +166,7 @@ const branch = await client.branches.create({ name: 'experiment-a', base: 'main'
 const diff = await client.branches.diff('main', 'experiment-a');
 await client.branches.merge('experiment-a', 'main');
 ```
+
 </details>
 
 <details>
@@ -254,6 +202,7 @@ branch = client.branches.create(name="experiment-a", base="main")
 diff = client.branches.diff("main", "experiment-a")
 client.branches.merge("experiment-a", "main")
 ```
+
 </details>
 
 <details>
@@ -265,26 +214,27 @@ from piyapi_langchain import PiyAPIMemoryRetriever
 retriever = PiyAPIMemoryRetriever(api_key="sk_live_your_key_here")
 docs = retriever.get_relevant_documents("user database preferences")
 ```
+
 </details>
 
 ### API at a glance
 
-| Method | Purpose |
-|---|---|
-| `POST /api/v1/memories` | Store content — text, conversations, documents |
-| `POST /api/v1/memories/batch` | Bulk store multiple memories |
-| `POST /api/v1/memory/op` | Unified 8-operator surface |
-| `POST /api/v1/search` | Hybrid vector + keyword search |
-| `POST /api/v1/ask` | Cognitive RAG with citations |
-| `GET /api/v1/context` | Context retrieval & summarization |
-| `POST /api/v1/kg/*` | PiyGraph knowledge graph queries |
-| `POST /api/v1/branches` | Speculative memory branching |
-| `POST /api/v1/connectors` | Data connector management |
-| `POST /api/v1/documents` | Document processing & upload |
-| `POST /api/v1/tokenize` | PHI/PII redaction & tokenization (`/detokenize` to restore) |
-| `POST /api/v1/webhooks` | Real-time event callbacks (`X-PiyAPI-Signature` HMAC-SHA256) |
-| `POST /api/v1/feedback` | Adaptive learning feedback |
-| `GET /api/v1/verify` | Verify API key validity & scopes |
+| Method                          | Purpose                                                        |
+| ------------------------------- | -------------------------------------------------------------- |
+| `POST /api/v1/memories`       | Store content — text, conversations, documents                |
+| `POST /api/v1/memories/batch` | Bulk store multiple memories                                   |
+| `POST /api/v1/memory/op`      | Unified 8-operator surface                                     |
+| `POST /api/v1/search`         | Hybrid vector + keyword search                                 |
+| `POST /api/v1/ask`            | Cognitive RAG with citations                                   |
+| `GET /api/v1/context`         | Context retrieval & summarization                              |
+| `POST /api/v1/kg/*`           | PiyGraph knowledge graph queries                               |
+| `POST /api/v1/branches`       | Speculative memory branching                                   |
+| `POST /api/v1/connectors`     | Data connector management                                      |
+| `POST /api/v1/documents`      | Document processing & upload                                   |
+| `POST /api/v1/tokenize`       | PHI/PII redaction & tokenization (`/detokenize` to restore)  |
+| `POST /api/v1/webhooks`       | Real-time event callbacks (`X-PiyAPI-Signature` HMAC-SHA256) |
+| `POST /api/v1/feedback`       | Adaptive learning feedback                                     |
+| `GET /api/v1/verify`          | Verify API key validity & scopes                               |
 
 Full API reference → [docs.negentro.tech](https://docs.negentro.tech) · OpenAPI Spec → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
 
@@ -336,7 +286,6 @@ flowchart LR
     RESP -->|answer + citations| AGENT
 ```
 
-
 ---
 
 ## Works with
@@ -355,19 +304,19 @@ dedicated infrastructure or your own, and SLA and contract terms by agreement;
 The client libraries, the MCP server and the framework integrations are open source (MIT) at
 [github.com/Negentro-ai/piyapi-sdks](https://github.com/Negentro-ai/piyapi-sdks). The MCP server runs on your own
 machine (`npx -y @piyapi/mcp-server`) and calls the API with your key.
----
+-------------------------------------------
 
 ## Enterprise Features
 
-| Feature | Description |
-|---|---|
-| **Data Residency & Geo-Fencing** | Control where your data lives |
-| **Legal Hold & Litigation Blocks** | Dual-custody breakglass for compliance |
-| **PHI/PII Redaction** | Automatic tokenization and privacy filtering |
-| **Namespace Isolation** | Strict tenant separation for multi-tenant deployments |
-| **Prometheus Metrics** | Full observability with `/metrics` endpoint |
-| **Admin Console** | User management, impersonation, plan overrides, cache controls |
-| **On-Prem Licensing** | Run PiyAPI entirely within your infrastructure |
+| Feature                                  | Description                                                    |
+| ---------------------------------------- | -------------------------------------------------------------- |
+| **Data Residency & Geo-Fencing**   | Control where your data lives                                  |
+| **Legal Hold & Litigation Blocks** | Dual-custody breakglass for compliance                         |
+| **PHI/PII Redaction**              | Automatic tokenization and privacy filtering                   |
+| **Namespace Isolation**            | Strict tenant separation for multi-tenant deployments          |
+| **Prometheus Metrics**             | Full observability with `/metrics` endpoint                  |
+| **Admin Console**                  | User management, impersonation, plan overrides, cache controls |
+| **On-Prem Licensing**              | Run PiyAPI entirely within your infrastructure                 |
 
 **Enterprise & BAA inquiries:** `care.piyapi@outlook.com`
 
@@ -375,43 +324,57 @@ machine (`npx -y @piyapi/mcp-server`) and calls the API with your key.
 
 ## SDKs & Integrations
 
-| Platform | Package |
+| Platform                       | Package / Guide                                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| **TypeScript / Node.js**       | [`@piyapi/sdk`](https://docs.negentro.tech/open-source/nodejs-quickstart)                                         |
+| **Python**                     | [`piyapi-memory`](https://docs.negentro.tech/open-source/python-sdk)                                                |
+| **REST API**                   | [HTTPS API Guide](https://docs.negentro.tech/open-source/rest-api) · [API Reference](https://docs.negentro.tech/api-reference/overview) |
+| **MCP Server**                 | [`@piyapi/mcp-server`](https://docs.negentro.tech/integrations/mcp) (63 tools, 7 prompts, 7 resources, 3 templates) |
+| **Frameworks & Voice**         | [LangChain](https://docs.negentro.tech/integrations/langchain) · [LangGraph](https://docs.negentro.tech/integrations/langgraph) · [LlamaIndex](https://docs.negentro.tech/integrations/llamaindex) · [Vercel AI SDK](https://docs.negentro.tech/integrations/vercel-ai) · [CrewAI](https://docs.negentro.tech/integrations/crewai) · [AutoGen](https://docs.negentro.tech/integrations/autogen) · [Mastra](https://docs.negentro.tech/integrations/mastra) · [Google ADK](https://docs.negentro.tech/integrations/google-adk) · [LiveKit](https://docs.negentro.tech/integrations/livekit) · [Pipecat](https://docs.negentro.tech/integrations/pipecat) · [ElevenLabs](https://docs.negentro.tech/integrations/elevenlabs) |
+| **Agent Plugins**              | [Claude Code](https://docs.negentro.tech/agent-plugins/claude-code) · [Cursor](https://docs.negentro.tech/agent-plugins/cursor) · [Codex](https://docs.negentro.tech/agent-plugins/codex) · [OpenCode](https://docs.negentro.tech/agent-plugins/opencode) · [Gemini CLI](https://docs.negentro.tech/agent-plugins/gemini-cli) · [Cline](https://docs.negentro.tech/agent-plugins/cline) · [Kimi Code](https://docs.negentro.tech/agent-plugins/kimi-code) · [Antigravity](https://docs.negentro.tech/agent-plugins/antigravity) · [OpenClaw](https://docs.negentro.tech/agent-plugins/openclaw) · [Hermes](https://docs.negentro.tech/agent-plugins/hermes-agent) |
+
+---
+
+## 📚 Documentation ([docs.negentro.tech](https://docs.negentro.tech))
+
+| Section | Key Guides |
 |---|---|
-| **TypeScript / Node.js** | `@piyapi/sdk` |
-| **Python** | `piyapi-memory` |
-| **LangChain** | `packages/langchain-adapter` |
-| **MCP Server** | 63 tools, 7 prompts, 7 resources and 3 resource templates |
+| **Getting Started** | [Overview](https://docs.negentro.tech/) · [5-Minute Quickstart](https://docs.negentro.tech/quickstart) · [Pricing](https://docs.negentro.tech/pricing) · [Benchmarks](https://docs.negentro.tech/benchmarks) |
+| **Core Platform** | [Platform Overview](https://docs.negentro.tech/platform/overview) · [Architecture](https://docs.negentro.tech/platform/architecture) · [Memory](https://docs.negentro.tech/platform/memory) · [Context](https://docs.negentro.tech/platform/context) · [Retrieval](https://docs.negentro.tech/platform/retrieval) · [Users & Sessions](https://docs.negentro.tech/platform/users) · [Data Management](https://docs.negentro.tech/platform/data) · [Analytics](https://docs.negentro.tech/platform/analytics) |
+| **Cookbooks** | [Cookbooks Hub](https://docs.negentro.tech/cookbooks/overview) · [Store, Recall, Answer](https://docs.negentro.tech/cookbooks/start-here) · [Memory Essentials](https://docs.negentro.tech/cookbooks/essentials) · [Memory in an Agent Loop](https://docs.negentro.tech/cookbooks/ai-agents) · [Multi-Agent Memory](https://docs.negentro.tech/cookbooks/multi-agent) · [Healthcare Redaction](https://docs.negentro.tech/cookbooks/healthcare-adk) · [Persistent Persona](https://docs.negentro.tech/cookbooks/persistent-persona) |
+| **REST API Reference** | [API Overview](https://docs.negentro.tech/api-reference/overview) · [Add Memory](https://docs.negentro.tech/api-reference/add-memories) · [Search Memories](https://docs.negentro.tech/api-reference/search-memories) · [Retrieve Context](https://docs.negentro.tech/api-reference/context-retrieve) · [Ask](https://docs.negentro.tech/api-reference/ask) · [Forget by Filter](https://docs.negentro.tech/api-reference/delete-memories) · [Version History](https://docs.negentro.tech/api-reference/memory-history) · [Webhooks](https://docs.negentro.tech/integrations/webhooks) |
+| **Releases & Agent Index** | [Release Notes](https://docs.negentro.tech/release-notes) · [SDK & Tools Releases](https://docs.negentro.tech/release-notes/sdk-tools) · [Platform Releases](https://docs.negentro.tech/release-notes/platform) · [`llms.txt`](https://docs.negentro.tech/llms.txt) |
 
 ---
 
 ## Categorized MCP Tools
 
-| Category | Tools | Description |
-| :--- | :--- | :--- |
-| **Memory Lifecycle** | `store_memory`, `update_memory`, `get_memory`, `delete_memory`, `list_memories`, `batch_create`, `pin_memory` | Complete CRUD and bulk ingestion with auto-embedding and graph extraction. |
-| **Search & Retrieval** | `search_memories`, `fuzzy_search`, `get_context`, `create_context_session`, `ask_memory` | Hybrid search, trigram typo tolerance, and token-aware context packing for LLM prompts. |
-| **Knowledge Graph** | `get_graph`, `graph_traverse`, `create_relationship`, `delete_relationship`, `get_clusters`, `kg_search`, `kg_entities`, `kg_ingest`, `kg_stats` | Interactive relationship graphs, multi-hop traversals, entity lookup, and cluster extraction. |
-| **Temporal & Time Travel** | `kg_time_travel`, `version_history`, `rollback_memory` | Reconstruct memory state as of any historical timestamp; inspect and rollback diffs. |
-| **Cognitive & Quality** | `session_mine`, `session_propose`, `deduplicate`, `find_contradictions`, `memory_audit`, `feedback_positive`, `feedback_negative` | Extract candidate memories from transcripts, resolve contradictions, and train adaptive decay. |
-| **Data Connectors** | `list_connectors`, `trigger_connector_sync`, `clip_web_page`, `get_connector_logs` | Trigger manual CDC syncs for Google Drive/Notion/GitHub and clip web articles into memory. |
-| **Security & Privacy** | `check_phi`, `export_all` | Verify text for Protected Health Information (PHI) and generate GDPR export bundles. |
+| Category                         | Tools                                                                                                                                                              | Description                                                                                    |
+| :------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| **Memory Lifecycle**       | `store_memory`, `update_memory`, `get_memory`, `delete_memory`, `list_memories`, `batch_create`, `pin_memory`                                        | Complete CRUD and bulk ingestion with auto-embedding and graph extraction.                     |
+| **Search & Retrieval**     | `search_memories`, `fuzzy_search`, `get_context`, `create_context_session`, `ask_memory`                                                                 | Hybrid search, trigram typo tolerance, and token-aware context packing for LLM prompts.        |
+| **Knowledge Graph**        | `get_graph`, `graph_traverse`, `create_relationship`, `delete_relationship`, `get_clusters`, `kg_search`, `kg_entities`, `kg_ingest`, `kg_stats` | Interactive relationship graphs, multi-hop traversals, entity lookup, and cluster extraction.  |
+| **Temporal & Time Travel** | `kg_time_travel`, `version_history`, `rollback_memory`                                                                                                       | Reconstruct memory state as of any historical timestamp; inspect and rollback diffs.           |
+| **Cognitive & Quality**    | `session_mine`, `session_propose`, `deduplicate`, `find_contradictions`, `memory_audit`, `feedback_positive`, `feedback_negative`                    | Extract candidate memories from transcripts, resolve contradictions, and train adaptive decay. |
+| **Data Connectors**        | `list_connectors`, `trigger_connector_sync`, `clip_web_page`, `get_connector_logs`                                                                         | Trigger manual CDC syncs for Google Drive/Notion/GitHub and clip web articles into memory.     |
+| **Security & Privacy**     | `check_phi`, `export_all`                                                                                                                                      | Verify text for Protected Health Information (PHI) and generate GDPR export bundles.           |
 
 ---
 
 ## Verified Engine Metrics (Audit: August 2026)
 
-| Metric | Live Production Value |
-|---|---|
-| **Production Substrate** | **426,524+ LOC** across **1,239** TypeScript modules |
-| **Test Suites** | **9,258** test cases across **673** test files (100% Jest) |
-| **Property-Based Tests** | **1,329** `fc.property()` mathematical correctness assertions |
-| **Client-Facing API Endpoints** | **16** endpoints (516 total internal) |
-| **MCP Tools** | **63 tools** (6 in the core profile) in `@piyapi/mcp-server` 2.3.2 |
-| **Database Migrations** | **298** SQL migration files with **90** RLS security policies |
-| **CDC Data Connectors** | **12** built-in providers |
-| **Cognitive Subsystems** | **51** specialized service modules |
-| **Hard Benchmark Pass Rate** | **93.8%** (75/80) |
-| **Adversarial Security Rate** | **82.6%** (71/86) |
+| Metric                                | Live Production Value                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| **Production Substrate**        | **426,524+ LOC** across **1,239** TypeScript modules           |
+| **Test Suites**                 | **9,258** test cases across **673** test files (100% Jest)     |
+| **Property-Based Tests**        | **1,329** `fc.property()` mathematical correctness assertions      |
+| **Client-Facing API Endpoints** | **16** endpoints (516 total internal)                                |
+| **MCP Tools**                   | **63 tools** (6 in the core profile) in `@piyapi/mcp-server` 2.3.2 |
+| **Database Migrations**         | **298** SQL migration files with **90** RLS security policies  |
+| **CDC Data Connectors**         | **12** built-in providers                                            |
+| **Cognitive Subsystems**        | **51** specialized service modules                                   |
+| **Hard Benchmark Pass Rate**    | **93.8%** (75/80)                                                    |
+| **Adversarial Security Rate**   | **82.6%** (71/86)                                                    |
 
 ---
 
@@ -552,6 +515,7 @@ print(f"Stored: {memory_id}")
 ```
 
 **Response includes auto-generated fields:**
+
 - `importance_score` — how significant PiyAPI thinks this memory is
 - `type_tag` — auto-classified category (e.g. "Discussion", "Fact")
 - `emotional_tag` — detected sentiment
@@ -699,27 +663,27 @@ console.log("Context:", ctx.data.content);
 
 #### Endpoints that work ✅
 
-| Method | Endpoint | Cost | Purpose |
-|---|---|---|---|
-| `GET` | `/health` | Free | Health check (no auth needed); `/ready` checks DB & Redis |
-| `GET` | `/ping` | Free | Ping → pong |
-| `GET` | `/api/v1` | Free | API info + quickstart |
-| `GET` | `/api/v1/verify` | Free | Verify API key validity & scopes |
-| `POST` | `/api/v1/memories` | Free | Store a memory |
-| `GET` | `/api/v1/memories?namespace=X&limit=N` | Free | List memories |
-| `DELETE` | `/api/v1/memories/<id>` | Free | Delete a memory |
-| `POST` | `/api/v1/search` | **Free** | Basic semantic search |
-| `POST` | `/api/v1/search/hybrid` | **Free** | Hybrid search (semantic + keyword) |
-| `POST` | `/api/v1/context/retrieve` | **Free** | Token-budgeted context for LLM injection |
-| `POST` | `/api/v1/ask` | **Costs compute** | Full RAG — use sparingly |
+| Method     | Endpoint                                 | Cost                    | Purpose                                                     |
+| ---------- | ---------------------------------------- | ----------------------- | ----------------------------------------------------------- |
+| `GET`    | `/health`                              | Free                    | Health check (no auth needed); `/ready` checks DB & Redis |
+| `GET`    | `/ping`                                | Free                    | Ping → pong                                                |
+| `GET`    | `/api/v1`                              | Free                    | API info + quickstart                                       |
+| `GET`    | `/api/v1/verify`                       | Free                    | Verify API key validity & scopes                            |
+| `POST`   | `/api/v1/memories`                     | Free                    | Store a memory                                              |
+| `GET`    | `/api/v1/memories?namespace=X&limit=N` | Free                    | List memories                                               |
+| `DELETE` | `/api/v1/memories/<id>`                | Free                    | Delete a memory                                             |
+| `POST`   | `/api/v1/search`                       | **Free**          | Basic semantic search                                       |
+| `POST`   | `/api/v1/search/hybrid`                | **Free**          | Hybrid search (semantic + keyword)                          |
+| `POST`   | `/api/v1/context/retrieve`             | **Free**          | Token-budgeted context for LLM injection                    |
+| `POST`   | `/api/v1/ask`                          | **Costs compute** | Full RAG — use sparingly                                   |
 
 #### Endpoints that DON'T exist
 
-| What you might expect | Reality |
-|---|---|
-| `GET /api/v1/health` | ❌ 404 — use `GET /health` instead |
-| `GET /api/v1/search?query=...` | ❌ 404 — search is POST only |
-| `POST /api/v1/semantic` | ❌ 404 — use `/search` or `/search/hybrid` |
+| What you might expect            | Reality                                         |
+| -------------------------------- | ----------------------------------------------- |
+| `GET /api/v1/health`           | ❌ 404 — use `GET /health` instead           |
+| `GET /api/v1/search?query=...` | ❌ 404 — search is POST only                   |
+| `POST /api/v1/semantic`        | ❌ 404 — use `/search` or `/search/hybrid` |
 
 ---
 
@@ -759,6 +723,7 @@ print(response.choices[0].message.content)
 ```
 
 This pattern:
+
 - ✅ Uses PiyAPI for what it's best at (storage, indexing, retrieval)
 - ✅ Uses your own LLM for generation (you control cost and model)
 - ✅ Costs zero PiyAPI compute
