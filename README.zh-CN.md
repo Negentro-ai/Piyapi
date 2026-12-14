@@ -1,26 +1,21 @@
-<p align="center">
-  <img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
-</p>
-
-<p align="center">
-  <b>面向 AI 代理的记忆层：跨会话记住每位用户，只把每个回答所需的内容发送给模型。</b>
-</p>
-
-<p align="center">
-  <a href="https://docs.negentro.tech">文档</a> ·
-  <a href="https://docs.negentro.tech/quickstart">快速开始</a> ·
-  <a href="https://piyapi.cloud/">控制台</a>
-</p>
-
 <div align="center">
-<details><summary><b>阅读其他语言版本</b></summary>
 
-🇺🇸 <a href="README.md">English</a> | 🇨🇳 <a href="README.zh-CN.md">简体中文</a>
+<img src="piyapi.png" width="400" alt="PiyAPI by Negentro"/>
 
-</details>
-</div>
+<p><b>面向 AI 代理的记忆层：跨会话记住每位用户，只把每个回答所需的内容发送给模型。</b></p>
 
-<p align="center">
+<p>
+  <a href="https://docs.negentro.tech">文档</a> &middot;
+  <a href="https://docs.negentro.tech/quickstart">快速开始</a> &middot;
+  <a href="https://piyapi.cloud/">控制台</a> &middot;
+  <a href="userguide.pdf">用户指南 (PDF)</a>
+</p>
+
+<p>
+  &#x1F1FA;&#x1F1F8; <a href="README.md">English</a> &nbsp;|&nbsp; &#x1F1E8;&#x1F1F3; <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p>
   <a href="https://www.npmjs.com/package/@piyapi/sdk"><img src="https://img.shields.io/npm/v/@piyapi/sdk?style=for-the-badge&color=2563eb&logo=npm" alt="npm"/></a>
   <a href="https://pypi.org/project/piyapi-memory/"><img src="https://img.shields.io/pypi/v/piyapi-memory?style=for-the-badge&color=3776ab&logo=python&logoColor=white" alt="PyPI"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-8b5cf6?style=for-the-badge" alt="License"/></a>
@@ -29,31 +24,32 @@
   <a href="#-测试与验证"><img src="https://img.shields.io/badge/Tests-9258%20Passed-10b981?style=for-the-badge&logo=jest&logoColor=white" alt="Tests"/></a>
 </p>
 
+</div>
+
 ---
 
 ## 📈 [基准测试成绩（2026年11月）](benchmark.md)
 
-**BEAM-1M 84.1%** · **LongMemEval-S 93.6%** · **recall@10 99.4%** · **LoCoMo 96.0%** · **比完整历史少 97% 的 token**
+**[BEAM-1M](reports/BEAM.md) 84.1%** · **[BEAM-10M](reports/BEAM.md) 80.5%** · **[LongMemEval-S](reports/longmem.md) 93.6%** · **recall@10 99.4%** · **LoCoMo 96.0%** · **比完整历史少 97% 的 token**
 
-五项长期记忆基准测试，均不使用答案提示，并按各竞品自己的评测协议运行。PiyAPI 在 BEAM-1M 上领先 mem0 14 个百分点，
-在一千万 token 规模下领先 30 个百分点；在 LongMemEval 上以七分之一的上下文达到与 Mastra 相同的分数；在 Supermemory
-自己的基准 xAFS 上，每个正确答案所需 token 比 Supermemory 少 6 倍。
+五项长期记忆基准测试，均不使用答案提示，并按各竞品自己的评测协议运行。PiyAPI 在 [BEAM-1M](reports/BEAM.md) 上领先 mem0 14.0 个百分点，
+在一千万 token 规模下（[BEAM-10M](reports/BEAM.md)）领先 30.0 个百分点（在 230 道带数值题上使用同一确定性评判，分别领先 +14.5 和 +31.0 个百分点）；在 [LongMemEval](reports/longmem.md) 上以七分之一的上下文达到与 Mastra 相同的分数（单次 `gpt-5-mini` 读取 **91.4% / 457/500**，3.8k token；双读路由 **93.6% / 468/500**，4.1k token）；在 Supermemory 自己的基准 xAFS 上，每个正确答案所需 token 比 Supermemory 少 6.1 倍。
 
 | 基准（题数） | PiyAPI | 对比对象 | 领先幅度 | 评测条件 |
 |---|---|---|---|---|
-| BEAM-1M (700) | **84.1%** 通过 | mem0 70.1% | **+14.0 个百分点**；35 段对话中 29 段领先 | mem0 的答题提示、评判提示和通过规则；PiyAPI 由 Claude Sonnet 5.5 作答，mem0 由 gpt-5 作答 |
-| BEAM-10M (200) | **80.5%** 通过 | mem0 50.5% | **+30.0 个百分点**；10 段对话全部领先 | 同上；从 1M 到 10M，PiyAPI 下降 3.6 个百分点，mem0 下降 19.6 |
-| BEAM-1M，记忆对记忆 (500) | **397** 题通过 | past.dev 359 | **多 38 题**；评分 +5.7（95% CI 3.1 至 8.1） | 双方使用同一作答模型（Claude Haiku 5.5）、同一提示和同一评判；past.dev 公开的检索结果 |
-| LongMemEval-S (500) | **93.6%** 正确，每次读取 4.1k token | Mastra 93.6%，约 30k token | **分数相同，上下文少 7 倍** | 官方评判；gpt-5-mini 读取两次，两次答案不一致的 64 题由 gpt-5 作答 |
-| LongMemEval-S 检索 (470) | **99.4%** recall@10，**98.5%** recall@5 | 朴素向量检索 98.1%、96.8% | 前 5 条中命中确切证据轮次 **+13.2 个百分点** | LongMemEval 自带的检索指标；相同的记忆和嵌入模型 |
+| [BEAM-1M](reports/BEAM.md) (700) | **84.1%** 通过（589/700；中位 5.4k token） | mem0 70.1%（491/700；200 条记忆） | **+14.0 个百分点**；35 段对话中 29 段领先（McNemar *p* < 10⁻¹³） | mem0 的答题提示、评判提示和通过规则；PiyAPI 由 Claude Sonnet 5.5 作答，mem0 由 gpt-5 作答 |
+| [BEAM-10M](reports/BEAM.md) (200) | **80.5%** 通过（161/200；中位 7.5k token） | mem0 50.5%（101/200；200 条记忆） | **+30.0 个百分点**；10 段对话全部领先 | 同上；从 1M 到 10M，PiyAPI 下降 **3.6 个百分点**（平均分 0.749→0.689），mem0 下降 **19.6 个百分点**（0.641→0.486） |
+| [BEAM](reports/BEAM.md)，确定性评判 (230) | **84.3%** (1M) · **82.8%** (10M) | mem0 69.8% (1M) · 51.7% (10M) | **+14.5 个百分点** (1M) · **+31.0 个百分点** (10M) | 双方使用同一无模型确定性评判脚本（`value_judge.ts`） |
+| [BEAM-1M](reports/BEAM.md)，记忆对记忆 (500) | **397** 题通过 | past.dev 359 | **多 38 题**；评分 +5.7（95% CI 3.1 至 8.1） | 双方使用同一作答模型（Claude Haiku 5.5）、同一提示和同一评判；past.dev 公开的检索结果 |
+| [LongMemEval-S](reports/longmem.md) (500) | **93.6%**（468/500，每次读取 4.1k token）· 单读 **91.4%**（457/500，3.8k token） | Mastra 93.6%（468/500，约 30k token） | **分数相同，上下文少 7 倍** | 官方 `gpt-4o` 评判；`gpt-5-mini` 读取两次，不一致的 64 题由 `gpt-5` 作答；上下文组装中位 70 ms / p99 190 ms |
+| [LongMemEval-S](reports/longmem.md) 检索 (470) | **99.4%** recall@10，**98.5%** recall@5，3.5k token 全证据轮次 **94.9%** | 朴素向量检索 98.1%、96.8%、43.6% | 前 5 条中命中确切证据轮次 **+13.2 个百分点**（94.7% 对 81.5%） | LongMemEval 自带的检索指标；相同的记忆和嵌入模型；知识更新最新值 72/72 全部召回 |
 | LoCoMo，正确标注题 (1,441) | **96.0%**（检索深度 50） | mem0 93.3% | **+2.6 个百分点**；仅 PiyAPI 答对 68 题，仅 mem0 答对 30 题 | mem0 的评判提示；评判模型不同 |
 | ConvoMem (2,843) | **95.6%**；事实召回 99.4% | 尚无厂商公布成绩 | | Supermemory 的 MemoryBench 协议 |
 | xAFS (102) | 每个正确答案 **59k** token | Supermemory SMFS 359k | **token 少 6.1 倍** | Supermemory 的基准及其核心指标 |
 | Claude 上的 token 成本 (120) | 每题 **4.5k** token | 完整历史 168k | **少 97.3%**；在 Claude Opus 5.5 上每 1,000 题 $24.30 对 $678 | Claude 精确 token 计数；不含提示缓存的模型费用 |
 
-若将超过 mem0 4,096 token 预算的答案计为失败，BEAM 成绩为 81.1% 和 76.5%。LongMemEval 成绩由已记录的答案重放得出，
-同样的双读路由已作为 `/ask` 的可选设置发布。LoCoMo 的检索深度 50 是在其自身题目上选定的。完整方法与全部说明：
-[PiyAPI 基准测试报告（PDF）](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [GitHub 上公开的每道题、答案与评判](https://github.com/Negentro-ai/piyapi-benchmarks)
+若将超过 mem0 4,096 token 预算的答案计为失败，[BEAM](reports/BEAM.md) 成绩为 81.1% 和 76.5%（Sonnet），以及 74.9% 和 68.0%（Haiku）。在 [LongMemEval-S](reports/longmem.md) 上，全部 500 题在开发期间均被检查过（已调优），单读 `PiyAPI-Mini` 每 1,000 题成本为 $1.87（双读路由 `PiyAPI-Route-2` 为 $5.21），且写入时不调用 LLM。完整方法与全部说明：
+[LongMemEval-S 报告](reports/longmem.md) · [BEAM 报告](reports/BEAM.md) · [LongMemEval 交互报告（HTML）](benchmarks/longmem.html) · [BEAM 交互报告（HTML）](benchmarks/beam.html) · [PiyAPI 基准测试报告（PDF）](https://www.negentro.tech/reports/piyapi-benchmark-results-2026-11.pdf) · [negentro.tech/research](https://www.negentro.tech/research) · [GitHub 上公开的每道题、答案与评判](https://github.com/Negentro-ai/piyapi-benchmarks)
 
 <p align="center">
   <a href="benchmark.md"><img src="https://img.shields.io/badge/完整基准结果-查看详情-6366f1?style=for-the-badge&logo=databricks&logoColor=white" alt="完整基准结果"/></a>
@@ -65,7 +61,7 @@
 
 **PiyAPI** 是面向 AI 代理的记忆层，由 [Negentro](https://www.negentro.tech) 打造。你的应用保存每位用户的对话、文档和事实；当用户提问时，PiyAPI 只返回回答所需的几千个 token（附带日期，以及所用记忆的回执），而不是整段历史。可通过 REST API、TypeScript 与 Python SDK，或在 Claude Code、Cursor 等 MCP 客户端中通过 MCP 服务器使用。
 
-**在竞品自己的基准上、按竞品自己的规则领先：** 按 mem0 的协议，PiyAPI 在 BEAM-1M 上通过 **84.1%**（mem0 70.1%），在 BEAM-10M 上通过 **80.5%**（mem0 50.5%）；在 Supermemory 自己的 xAFS 上，每个正确答案所需 token 比 Supermemory 的 SMFS 少 **6.1 倍**；在 LongMemEval 上答对 **500 题中的 468 题**，与 Mastra 相同，但每次读取只用 4.1k token（Mastra 约 30k）。recall@10 达 **99.4%**，发送的 token 比完整历史少 **97%**；历史越长优势越明显：在 BEAM 上从一百万 token 增至一千万 token，PiyAPI 只下降 6.0 分，Mastra 下降 14.2 分，mem0 下降 15.5 分。[所有答案均已公开](https://github.com/Negentro-ai/piyapi-benchmarks) · [PiyAPI 与 mem0、Mastra、Supermemory 的对比](https://www.negentro.tech/compare)。
+**在竞品自己的基准上、按竞品自己的规则领先：** 按 mem0 的协议，PiyAPI 在 [BEAM-1M](reports/BEAM.md) 上通过 **84.1%**（mem0 70.1%），在 [BEAM-10M](reports/BEAM.md) 上通过 **80.5%**（mem0 50.5%）；在 Supermemory 自己的 xAFS 上，每个正确答案所需 token 比 Supermemory 的 SMFS 少 **6.1 倍**；在 [LongMemEval](reports/longmem.md) 上，单次 `gpt-5-mini` 读取答对 **500 题中的 457 题（91.4%）**（3.8k token），双读路由答对 **468 题（93.6%）**，与 Mastra 相同，但每次读取只用 4.1k token（Mastra 约 30k）。recall@10 达 **99.4%**，发送的 token 比完整历史少 **97%**；历史越长优势越明显：在 [BEAM](reports/BEAM.md) 上从一百万 token 增至一千万 token，PiyAPI 通过率只下降 **3.6 个百分点**（平均分 **-0.060**），而 mem0 下降 **19.6 个百分点**（**-0.155**）。[所有答案均已公开](https://github.com/Negentro-ai/piyapi-benchmarks) · [PiyAPI 与 mem0、Mastra、Supermemory 的对比](https://www.negentro.tech/compare)。
 
 <sub>PiyAPI 是 Negentro（negentro.tech）的产品，与 PiAPI（piapi.ai）无关；Negentro 也不是 negentro.com。</sub>
 
@@ -75,36 +71,48 @@
 | 🔍 **混合检索** | 在单次查询中结合密集向量相似度与 BM25 关键词检索。支持 Alpha 混合参数调节。 |
 | 🤖 **认知 RAG** | 上下文感知的问答并自动生成引用。不仅是检索，更是基于记忆图谱的深度推理。 |
 | 🕰️ **双时态时间旅行** | 结合 PiyGraph 知识图谱与 `valid_at` 及 `system_at` 推理。查询任意历史时间点的数据状态。 |
-| 🔌 **12 大数据连接器** | Google Drive · Gmail · Notion · OneDrive · GitHub · Slack · Salesforce · HubSpot · Jira · Confluence · Linear · 网页爬虫 —— 基于实时 CDC Webhook 自动同步。 |
+| 🔌 **12 大数据连接器** | Google Drive · Notion · GitHub · Slack · Jira/Confluence · Gmail/Calendar · Web Clipper · ChatGPT (`openai`) · Claude · Gemini · Obsidian · OpenClaw —— 基于实时 CDC Webhook 自动同步。 |
 | 📄 **多模态处理** | PDF、图像 (OCR)、视频 (转录)、代码 (AST 感知分块)。上传即可使用。 |
-| 🔐 **隐私与合规** | PHI/PII 敏感信息脱敏、Token 化、SAML 2.0 & OIDC 单点登录、法定保留、数据驻留及地理围栏。 |
+| 🔐 **隐私与合规** | PHI/PII 敏感信息脱敏（`/api/v1/tokenize`）、Token 化、SAML 2.0 & OIDC 单点登录、法定保留、数据驻留及地理围栏。 |
 | 🌿 **推测性记忆分支** | 创建记忆分支、对比差异并合并 —— 就像为你的 AI 知识库使用的 Git。 |
 | 🧩 **63 个 MCP 工具** | 为 Claude Code、Cursor、Codex、Claude Desktop、VS Code、Windsurf、Zed 等 MCP 客户端提供记忆；6 个工具的 core 配置让提示更精简。 |
-| 🔑 **自带密钥 (BYOK)** | 支持 OpenAI、Anthropic、Google 等多个模型供应商的自动故障转移和智能路由。 |
+| 🔑 **自带密钥 (BYOK, 8 家厂商)** | 支持 OpenAI、Anthropic、Google Gemini、DeepSeek、Mistral、Groq、Cohere、Perplexity 的自动故障转移和智能路由。 |
 
 ---
 
 ## 使用 PiyAPI
 
+<table>
+<tr>
+<td width="33%" valign="top">
+
 ### 🧑‍💻 我是 AI 工具用户
 
-为你的 AI 助手赋予跨对话的持久记忆。PiyAPI 会记住你的偏好、项目和过去的讨论，并随着时间推移变得越来越聪明。
+为 Claude Code、Cursor、Codex、Windsurf 和 Claude Desktop 赋予**跨对话的持久记忆**。
 
-**[→ 跳转至 MCP 配置](#给你的-ai-赋予记忆--mcp-配置)**
+**[→ MCP 配置](#给你的-ai-赋予记忆--mcp-配置)**
+
+</td>
+<td width="33%" valign="top">
 
 ### 🔧 我正在构建 AI 产品
 
-只需**一个 API**，即可为你的智能体和应用集成记忆、RAG、用户画像、知识图谱和数据连接器。
+只需**一个 API**，即可为你的智能体和应用集成记忆、认知 RAG、用户画像、知识图谱和 12 个连接器。
 
-无需配置向量数据库，无需设计嵌入流水线，无需处理分块策略。
+**[→ 开发者快速开始](#使用-piyapi-进行开发)**
 
-**[→ 跳转至开发者快速开始](#使用-piyapi-进行开发)**
+</td>
+<td width="33%" valign="top">
 
-### 🖥️ 我需要专属部署
+### 🖥️ 专属部署
 
-企业版可在专属基础设施上运行 PiyAPI，并提供 SSO/SAML、审计日志以及数据与部署控制。
+企业版可在专属或私有化基础设施上运行 PiyAPI，提供 SSO/SAML、审计日志及数据与部署控制。
 
 **[→ 联系我们](https://www.negentro.tech/company)**
+
+</td>
+</tr>
+</table>
 
 ---
 
@@ -271,9 +279,12 @@ docs = retriever.get_relevant_documents("user database preferences")
 | `POST /api/v1/branches` | 推测性记忆分支 |
 | `POST /api/v1/connectors` | 数据连接器管理 |
 | `POST /api/v1/documents` | 文档处理与上传 |
+| `POST /api/v1/tokenize` | PHI/PII 脱敏与 Token 化（`/detokenize` 还原） |
+| `POST /api/v1/webhooks` | 实时事件回调（`X-PiyAPI-Signature` HMAC-SHA256 验签） |
 | `POST /api/v1/feedback` | 自适应学习反馈 |
+| `GET /api/v1/verify` | 验证 API 密钥有效性及权限范围 |
 
-完整 API 参考 → [docs.negentro.tech](https://docs.negentro.tech) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
+完整 API 参考 → [docs.negentro.tech](https://docs.negentro.tech) · 用户指南 → [userguide.pdf](userguide.pdf) · OpenAPI 规范 → [api.piyapi.cloud/docs/raw/openapi.json](https://api.piyapi.cloud/docs/raw/openapi.json)
 
 ---
 
@@ -287,7 +298,7 @@ flowchart TD
     GATEWAY["PIYAPI REST 网关 (api.piyapi.cloud)\n命名空间隔离  |  限流器  |  认证 & BYOK 守卫"]
     MEMORY["内存引擎\n• 8种操作符\n• 双时态\n• 分支管理"]
     COGNITIVE["认知引擎\n• 混合 RAG\n• PiyGraph 知识图谱\n• 主动推理"]
-    INTEGRATIONS["集成层\n• BYOK 管理器\n• 12个连接器\n• 30个 MCP 工具"]
+    INTEGRATIONS["集成层\n• BYOK 管理器\n• 12个连接器\n• 63个 MCP 工具"]
     DATA["数据与向量底座\nPostgreSQL + pgvector  |  双时态知识图谱  |  Redis 缓存"]
 
     CLIENT --> GATEWAY
@@ -411,24 +422,7 @@ npm run test:chaos # 运行混乱及弹性测试套件
 
 ---
 
-## 底层工作原理
-
-```
-你的应用 / AI 工具
-        ↓
-     PiyAPI
-        │
-        ├── 内存引擎        8 操作统一接口，双时态存储，
-        │                  事实冲突解决，自动遗忘机制
-        ├── 认知 RAG        上下文感知问答，自动引用生成
-        ├── PiyGraph KG     双时态知识图谱，支持时间旅行查询
-        ├── 混合检索        密集向量 + BM25 关键词，可调 Alpha 混合
-        ├── 推测性分支      类 Git 的记忆实验与版本管理
-        ├── BYOK 路由器     多提供商密钥路由，自动故障转移
-        ├── 数据连接器      12 个实时 CDC 连接器，Webhook 同步
-        ├── 隐私引擎        PHI/PII 脱敏，Token 化，合规支持
-        └── 文件处理        PDF、图像、视频、代码 → 可检索片段
-```
+### 记忆与认知设计
 
 **记忆不等于 RAG。** RAG 检索的是文档片段 — 无状态，对所有人返回相同结果。记忆随时间推移提取并追踪*用户相关事实*，解决矛盾并遗忘过期信息。PiyAPI 默认同时运行两者。
 
@@ -540,7 +534,7 @@ prompt = f"""你是一个助手。请利用以下用户上下文：
 ```
 
 > [!TIP]
-> **推荐使用 `context/retrieve` 而非 `/ask`。** 在预融资阶段，请使用搜索和上下文端点，并使用你自己的 LLM 完成生成步骤。
+> **推荐使用 `context/retrieve` 搭配你自己的 LLM。** 它返回格式化、带日期且已计算 token 的记忆上下文，可直接传入任意模型（OpenAI、Anthropic、Gemini 或本地模型），让你完全掌控生成成本与延迟。`/ask` 端点运行 PiyAPI 内置的 RAG 流水线。
 
 ---
 
@@ -590,44 +584,14 @@ console.log("上下文:", ctx.data.content);
 
 ---
 
-### 路径 C — MCP（Claude Desktop / Cursor / Windsurf / VS Code）
-
-**零代码。2分钟。30个工具。**
-
-| 客户端 | 配置文件 |
-|---|---|
-| Claude Desktop (Mac) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
-| Claude Desktop (Win) | `%APPDATA%\Claude\claude_desktop_config.json` |
-| Cursor | `~/.cursor/mcp.json` |
-| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
-| VS Code (Copilot) | `.vscode/mcp.json`（工作区内） |
-
-```json
-{
-  "mcpServers": {
-    "piyapi": {
-      "command": "npx",
-      "args": ["-y", "@piyapi/mcp-server"],
-      "env": {
-        "PIYAPI_API_KEY": "sk_live_your_key_here"
-      }
-    }
-  }
-}
-```
-
-> [!IMPORTANT]
-> **优先使用 `search_memories` 和 `get_context`，而非 `ask_memory`。**
-
----
-
 ### 完整 API 参考（已验证）
 
 | 方法 | 端点 | 费用 | 目的 |
 |---|---|---|---|
-| `GET` | `/health` | 免费 | 健康检查（无需认证） |
+| `GET` | `/health` | 免费 | 健康检查（无需认证）；`/ready` 检查数据库与 Redis |
 | `GET` | `/ping` | 免费 | Ping → pong |
 | `GET` | `/api/v1` | 免费 | API 信息 |
+| `GET` | `/api/v1/verify` | 免费 | 验证 API 密钥有效性及权限范围 |
 | `POST` | `/api/v1/memories` | 免费 | 存储记忆 |
 | `GET` | `/api/v1/memories?namespace=X&limit=N` | 免费 | 列举记忆 |
 | `DELETE` | `/api/v1/memories/<id>` | 免费 | 删除记忆 |
